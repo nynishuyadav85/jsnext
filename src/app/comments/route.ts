@@ -1,12 +1,15 @@
+import { NextRequest } from "next/server";
 import { comments } from "./data";
 
-export async function GET() {
-    return Response.json(comments)
+export async function GET(request: NextRequest) {
+   const searchparams =  request.nextUrl.searchParams
+   const query = searchparams.get('query')
+   const filteredComment = comments.find((comment) => query ? comment.comment.includes(query) : comments)
+    return Response.json(filteredComment)
 }
 
 export async function POST(req:Request) {
     const comment = await req.json()
-    console.log(comment)
     const newComment = {
         id: comments.length + 1,
         comment: comment.comment
